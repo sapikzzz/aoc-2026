@@ -1,12 +1,9 @@
 from collections import Counter
+import sys
 
 def load_values(path: str) -> Counter:
-    with open(path, "r") as file:
-        ids_array = []
-        for id in file:
-            ids_array.append(id.strip())
-        ids_counter = Counter(ids_array)
-        return ids_counter
+    with open(path) as file:
+        return Counter(line.strip() for line in file)
 
 def most_often(c: Counter) -> int:
     result = 1
@@ -23,7 +20,7 @@ def least_often(c: Counter) -> int:
 
 
 def main():
-    c = load_values("ids_list.txt")
+    c = load_values(sys.argv[1])
     print(most_often(c))
     print(least_often(c))
 
