@@ -1,37 +1,37 @@
 import sys
 from collections import Counter
 
+WAYPOINTS = 'roygbv'
+
 def find_distance(travel: str) -> int: 
-    waypoints = 'roygbv'
     curr_pos = 0
     full_dist = 0
     
     for dest in travel:
-        dest_id = waypoints.find(dest) # index of the destination
-        dist = dest_id - curr_pos # distance to waypointk
-        if dist <= 0:   # in case our destination is behind or on the same index 
-                        # we need to come back to the beginning of the waypoints array
-            dist = 6 + dist
+        dest_id = WAYPOINTS.find(dest)
+        dist = dest_id - curr_pos
+        dist = (dist - 1) % len(WAYPOINTS) + 1
 
         curr_pos = dest_id
         full_dist += dist
     return full_dist
 
-def find_furthest(travel: str) -> str:
-    waypoints = 'roygbv'
-    new_route = ''
+def find_longest_travel(travel: str) -> str:
     c = Counter(travel)
-
-    for wp_id in [0, -1, -2, -3, -4, -5]:
-        for _ in range(0, c[waypoints[wp_id]]):
-            new_route += waypoints[wp_id]
-    return new_route
+    
+    # We always start from 'r', it means that the longest distance is 6 with the same waypoint 'r',
+    # Then we go backwards, as the next longest distance is behind the current longest
+    # In simple words, we go through the waypoint backwards
+    backwards_order = WAYPOINTS[0] + WAYPOINTS[:0:-1]
+    result = ''.join(letter * c[letter] for letter in backwards_order)
+    return result
 
 def main():    
-    print(find_distance(sys.argv[1]))
-    xdd = find_furthest(sys.argv[1])
-    print(xdd)
-    print(find_distance(xdd))
+    input_travel = sys.argv[1]
+    print(find_distance(input_travel))
+    longest_travel = find_longest_travel(input_travel)
+    print(longest_travel)
+    print(find_distance(longest_travel))
 
 if __name__ == "__main__":
     main()
